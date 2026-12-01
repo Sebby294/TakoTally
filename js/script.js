@@ -53,114 +53,10 @@ const LOGO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAY
 $('#favicon').href = LOGO;
 const logo = w => `<img class="logo" src="${LOGO}" alt="Legendary Takoyaki logo" style="width:${w};height:auto;aspect-ratio:1">`;
 const ball = (c = 'ball') => `<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#C8102E"/><path d="M16 38c22 9 46 9 68 0M13 56c25 11 49 11 74 0M24 75c17 6 35 6 52 0" stroke="#FFC72C" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="27" rx="9" ry="5" fill="#fff" transform="rotate(-30 33 27)"/><circle cx="68" cy="30" r="3" fill="#fff"/></svg>`;
-const D = `F|Oil|liters|0/10/3/14/0/0|milliliters:1000
-F|2 Kilo Flour|packs|5/20/15/35/0/0|kilograms:2,grams:2000
-F|1 Kilo Flour|packs|0/0/0/0/0/0|kilograms:1,grams:1000
-F|250 Grams Flour|packs|0/5/0/10/0/0|grams:250,kilograms:0.25
-F|Cabbage|kilograms|30/65/40/100/0/0|grams:1000
-F|Carrots|kilograms|1/10/5/5/0/0|grams:1000
-F|Onion Leaves|kilograms|1/2/3/4/0/0|grams:1000
-G|Tissue|packs|2/0/0/0/0/0
-G|Hand Gloves|packs|0/2/0/0/0/0
-B|Coke|cases|2/3/0/0/0/0
-B|Mountain Dew|cases|1/3/0/0/0/0
-B|Yankees|cases|0/0/0/0/0/0
-B|500ml Water|cases|0/1/0/0/0/0
-B|1L Water|cases|0/0/0/0/0/0
-F|Cheesebar|bars|36/96/48/120/0/0
-P|Cellophane-Mini|packs|0/0/0/0/0/0
-P|Cellophane-Tiny|packs|0/0/0/0/0/0
-P|Cellophane-M|packs|0/0/0/0/0/0
-P|Cellophane-L|packs|0/0/0/5/0/0
-P|Ice Wrapper|packs|0/0/0/5/0/0
-U|Stick|bundles|0/0/0/5/0/0
-P|4 Pcs Tray|pieces|0/400/0/600/0/0
-P|4 Pcs Box|pieces|100/0/200/600/0/0
-P|8 Pcs Tray|pieces|0/200/100/200/0/0
-P|8 Pcs Box|pieces|0/0/0/0/0/0
-P|SBox|pieces|0/50/0/125/0/0
-P|MBox|pieces|0/0/0/75/0/0
-P|24 Pcs|pieces|0/20/10/20/0/0
-P|40 Pcs|pieces|0/0/0/0/0/0
-C|Trash Bag|pieces|0/0/0/0/0/0
-F|Mayonnaise|pieces|2/10/2/11/0/0
-F|Sauce|pieces|4/10/5/24/0/0
-P|Bulceta #4|pieces|0/0/0/0/0/0
-P|Bulceta #5|pieces|0/0/0/0/0/0
-P|Bulceta #6|pieces|0/0/0/0/0/0
-P|Bulceta #8 Half|pieces|0/0/0/0/0/0
-P|Bulceta #8|pieces|0/0/0/0/0/0
-P|Bulceta #10 Half|pieces|0/0/0/0/0/0
-P|Bulceta #10|pieces|0/0/0/500/0/0
-B|Water|gallons|0/0/0/9/0/0
-F|Mayo Sachet|pieces|0/0/0/0/0/0
-F|Sauce Sachet|pieces|0/0/0/0/0/0
-C|Dishwashing|pieces|0/1/1/0/0/1
-C|Detergent Powder|pieces|0/0/0/0/4/7
-C|Zonrox|pieces|0/0/0/0/0/1
-C|Downy|pieces|0/0/5/0/0/7
-G|Scotch Tape|pieces|0/0/0/0/0/0
-G|Lighter Gun|pieces|0/0/0/0/0/0
-U|Chop Stick|pieces|0/0/0/0/0/0
-U|Plates|pieces|0/0/0/0/0/0
-C|Sponge|pieces|0/0/0/0/0/0
-C|Steelwool|pieces|0/0/0/0/0/0
-G|Packaging Tape|pieces|0/0/0/0/0/0
-G|Ballpen|pieces|0/0/0/0/0/0
-C|Trapo|pieces|0/0/0/0/0/0
-U|Saucer|pieces|0/0/0/0/0/0
-C|Silhig Lanot|pieces|0/0/0/0/0/0
-U|Scraper|pieces|0/0/0/0/0/0
-G|Marker|pieces|0/0/0/0/0/0
-U|Knife|pieces|0/0/0/0/0/0
-U|Saucer Brush|pieces|0/0/0/0/0/0
-C|Silhig Tukog|pieces|0/0/0/0/0/0
-G|Stapler|pieces|0/0/0/0/0/0
-C|520cc|pieces|0/0/0/0/0/0
-C|1 Kg Detergent Powder|pieces|0/0/0/0/0/0
-C|Spin Mop|pieces|0/0/0/0/0/0
-U|Piller|pieces|0/0/0/0/0/0
-U|Scissor|pieces|0/0/0/0/0/0
-U|Whisk|pieces|0/0/0/0/0/0
-G|Double Sided|pieces|0/0/0/0/0/0
-G|Notebook|pieces|0/0/0/0/0/0
-C|Safe Guard|pieces|0/0/0/0/0/0
-U|Tong|pieces|0/0/0/0/0/0
-G|Extension Wire|pieces|0/0/0/0/0/0
-G|Cashbox|pieces|0/0/0/0/0/0
-G|Bulb|pieces|0/0/0/0/0/0
-G|Receptacle|pieces|0/0/0/0/0/0
-C|Trapo sa Tiil|pieces|0/0/0/0/0/0
-G|Tape Dispenser|pieces|0/0/0/0/0/0
-U|Brush|pieces|0/0/0/0/0/0
-G|Storage Box|pieces|0/0/0/0/0/0
-U|Grater|pieces|0/0/0/0/0/0`;
 const I = {},
     N = [],
     Rd = x => Math.round(x * 1e6) / 1e6,
-    fq = n => (+n).toLocaleString();
-D.split('\n').forEach(l => {
-    let [c, n, u, b, r] = l.split('|'), v = b.split('/').map(Number).slice(0, 4), T = v.reduce((x, y) => x + y, 0);
-    I[n] = {
-        c,
-        u,
-        o: 0,
-        v,
-        T,
-        h: T ? Math.max(1, Math.ceil(T * .25)) : 0,
-        r0: (r || '').split(',').filter(Boolean).map(x => {
-            let [a, f] = x.split(':');
-            return [a, +f]
-        })
-    };
-    N.push(n)
-});
-const SEED = [...N],
-    SEED_ITEM_DEFS = Object.fromEntries(SEED.map(k => [k, {
-        ...I[k],
-        v: [...I[k].v],
-        r0: I[k].r0.map(x => [...x])
-    }])),
+    fq = n => (+n).toLocaleString(),
     qd = t => t.ru && t.ru != I[t.i].u ? `${fq(t.rq)} ${t.ru} (${fq(t.q)} ${I[t.i].u})` : `${fq(t.q)} ${I[t.i].u}`;
 const UNITS = ['pieces', 'packs', 'boxes', 'cases', 'sacks', 'bags', 'bundles', 'bars', 'bottles', 'cans', 'jars', 'sachets', 'rolls', 'sets', 'pairs', 'trays', 'cartons', 'dozens', 'sheets', 'reams', 'drums', 'tubs', 'kilograms', 'grams', 'pounds', 'liters', 'milliliters', 'gallons'];
 const UG = {
@@ -344,7 +240,7 @@ function rebuild() {
         }
     });
     N.length = 0;
-    [...SEED, ...S.ci.map(x => x.n)].forEach(k => {
+    S.ci.map(x => x.n).forEach(k => {
         if (!S.ri.includes(k)) N.push(k)
     })
 }
@@ -352,44 +248,20 @@ function rebuild() {
 function itOpts() {
     return Object.entries(C).map(([c, v]) => `<optgroup label="${v[0]}">${N.filter(n=>I[n].c==c).map(n=>`<option value="${n}">${n} (${I[n].u})</option>`).join('')}</optgroup>`).join('')
 }
-const BRN = ['Legendary Takoyaki · Ampayon', 'Legendary Takoyaki · Urios', 'Legendary Takoyaki · T.Calo', 'Legendary Takoyaki · GMall'],
-    PT = [1, 3, 0, 1, 3, 2, 3, 1, 0, 3, 1, 3, 2, 1, 3, 0, 1, 3, 2, 0];
-
 function init() {
-    let n = 0,
-        si = 0,
-        tx = [];
-    N.forEach(k => {
-        let it = I[k];
-        if (!it.T) return;
-        tx.push({
-            id: ++n,
-            t: 'in',
-            i: k,
-            q: it.T,
-            d: '2026-10-01',
-            p: 'ABC Trading',
-            b: 'Starting records',
-            x: 0
-        });
-        it.v.forEach((q, j) => q && tx.push({
-            id: ++n,
-            t: 'out',
-            i: k,
-            q,
-            d: '2026-10-31',
-            p: BRN[j],
-            b: 'Starting records',
-            x: 0
-        }))
-    });
     return {
         v: 4,
-        n,
-        tx,
+        n: 0,
+        tx: [],
         thr: {},
         last: '',
-        us: []
+        us: [],
+        br: [],
+        bi: [],
+        mv: [],
+        ci: [],
+        ri: [],
+        cv: {}
     }
 }
 let inventoryReady = false,
@@ -412,7 +284,7 @@ if (!(S.v >= 3)) {
     S = init();
     if (us) S.us = us
 }
-S.br = S.br || [...BRN];
+S.br = S.br || [];
 S.us = (S.us || []).filter(x => x.h && x.e);
 S.mv = S.mv || [];
 S.bi = S.bi || [];
@@ -427,27 +299,6 @@ const purge = () => {
     if (S.tx.length != l) S.n = Math.max(0, S.n - (l - S.tx.length))
 };
 purge();
-(() => {
-    let M = {
-            'Branch A': BRN[0],
-            'Branch B': BRN[1],
-            'Branch C': BRN[2]
-        },
-        ch = 0,
-        i = 0;
-    S.br = [...new Set(S.br.map(b => M[b] || b))];
-    S.tx.forEach(t => {
-        if (M[t.p]) {
-            t.p = M[t.p];
-            ch = 1
-        }
-        if (M[t.br]) {
-            t.br = M[t.br];
-            ch = 1
-        }
-    });
-    if (ch) save()
-})();
 (() => {
     if (S.v !== 3) return;
     const RM = ['Legendary Takoyaki · Hugas', 'Legendary Takoyaki · Ante Melly'],
@@ -479,6 +330,11 @@ let U, tab = 'in',
     tm,
     verificationReturn = Boolean(window.takoEmailVerificationRedirect),
     showVerified = false,
+    emailChangeReturn = new URLSearchParams(location.search).get('email_changed') === '1',
+    showEmailChangeResult = false,
+    emailChangeComplete = false,
+    emailChangeAddress = '',
+    emailChangeMessage = '',
     passwordRecoveryReturn = new URLSearchParams(location.search).get('recovery') === '1',
     showPasswordRecovery = false;
 const authUser = user => {
@@ -491,6 +347,7 @@ const authUser = user => {
         r: ['Staff', 'Production Head', 'Owner'].includes(role) ? role : 'Staff'
     }
 };
+const pendingEmailChangeKey = userId => `takoPendingEmailChange:${userId}`;
 const uuid = () => crypto.randomUUID();
 const stableValue = value => Array.isArray(value) ? value.map(stableValue)
     : value && typeof value === 'object'
@@ -527,17 +384,9 @@ async function fetchSharedInventory(ownerId) {
         movementRows = movementResult.data || [],
         rowsByItemId = new Map(itemRows.map(row => [row.id, row])),
         rowsByBranchId = new Map(branchRows.map(row => [row.id, row]));
-    const missingSeed = SEED.filter(name => !itemRows.some(row => row.name === name));
-    if (missingSeed.length) {
-        throw new Error('The shared inventory catalogue is incomplete. Ask a project administrator to apply the TakoTally inventory migration.');
-    }
-
     Object.keys(I).forEach(name => delete I[name]);
-    Object.entries(SEED_ITEM_DEFS).forEach(([name, item]) => {
-        I[name] = { ...item, v: [...item.v], r0: item.r0.map(pair => [...pair]) };
-    });
 
-    const customItems = itemRows.filter(row => !row.is_seed),
+    const customItems = itemRows,
         inactiveItems = itemRows.filter(row => !row.is_active),
         thresholds = {},
         conversions = {};
@@ -675,14 +524,14 @@ async function persistSharedInventory() {
     if (!inventoryReady || !U || inventoryOwnerId !== U.id) return;
     const client = window.takoSupabase;
     try {
-        const desiredItems = [...new Set([...SEED, ...S.ci.map(item => item.n)])].map(name => {
+        const desiredItems = [...new Set(S.ci.map(item => item.n))].map(name => {
             const item = I[name];
             return {
                 name,
                 category: item.c,
                 unit: item.u,
                 low_stock_threshold: Number(th(name)) || 0,
-                is_seed: SEED.includes(name),
+                is_seed: false,
                 is_active: !S.ri.includes(name)
             };
         });
@@ -1129,6 +978,34 @@ function verifiedAccount() {
         R()
     }
 }
+function clearEmailChangeReturn() {
+    const url = new URL(window.location.href);
+    ['email_changed', 'code', 'type', 'error', 'error_code', 'error_description'].forEach(key => url.searchParams.delete(key));
+    history.replaceState(null, document.title, url.pathname + url.search);
+    emailChangeReturn = false
+}
+function emailChangeResultPage() {
+    const title = emailChangeComplete ? 'Email address changed' : 'Email confirmation received',
+        message = emailChangeComplete
+            ? `Your email address is now <b>${E(emailChangeAddress)}</b>. Use it the next time you sign in.`
+            : emailChangeMessage;
+    $('#app').innerHTML = `<div class="lg"><section class="rp"><div class="top">${tbtn}</div><div class="lc"><div class="card"><div class="okb" role="status">${ic(emailChangeComplete?'check':'alert')}<span>${title}</span></div><p>${message}</p><button type="button" class="btn red" id="email-change-login">Return to login</button><div id="email-change-error"></div></div></div>${cpy}</section></div>`;
+    setT(L.tth || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
+    $('#email-change-login').onclick = async () => {
+        const button = $('#email-change-login'),
+            message = $('#email-change-error');
+        button.disabled = true;
+        const { error } = await window.takoSupabase.auth.signOut();
+        if (error) {
+            button.disabled = false;
+            return er(message, 'Could not return to login: ' + E(error.message));
+        }
+        showEmailChangeResult = false;
+        U = null;
+        tab = 'in';
+        R()
+    }
+}
 /* SHELL */
 function shell(h) {
     const nv = [
@@ -1178,7 +1055,8 @@ function accountSettings() {
         event.preventDefault();
         const email = $('#new-email').value.trim().toLowerCase(),
             password = $('#email-current-password').value,
-            message = $('#email-message');
+            message = $('#email-message'),
+            userId = U.id;
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return er(message, 'Enter a valid new email address.');
         if (email === U.e.toLowerCase()) return er(message, 'Enter an email address different from your current one.');
         if (!password) return er(message, 'Enter your current password to confirm this change.');
@@ -1187,16 +1065,22 @@ function accountSettings() {
             password
         });
         if (reauthError) return er($('#email-message'), 'The current password could not be verified. Check it and try again.');
-        const redirect = new URL(window.location.pathname, window.location.origin),
-            { data, error } = await window.takoSupabase.auth.updateUser(
-                { email },
-                { emailRedirectTo: redirect.toString() }
-            );
+        const redirect = new URL(window.location.pathname, window.location.origin);
+        redirect.searchParams.set('email_changed', '1');
+        const { data, error } = await window.takoSupabase.auth.updateUser(
+            { email },
+            { emailRedirectTo: redirect.toString() }
+        );
         if (error) return er($('#email-message'), E(error.message));
         if (!data.user) return er($('#email-message'), 'Supabase did not confirm the email change request. Try again.');
+        try {
+            localStorage.setItem(pendingEmailChangeKey(userId), email);
+        } catch (storageError) {
+            console.error('Could not save the pending email change address:', storageError);
+        }
         U = authUser(data.user);
         R();
-        $('#email-message').innerHTML = `<div class="okb" role="status">${ic('check')}<span>Email change requested. Follow the confirmation link(s) from Supabase; the new address may not become your sign-in email until confirmed.</span></div>`;
+        $('#email-message').innerHTML = `<div class="okb" role="status">${ic('check')}<span>Email change requested. If Secure email change is enabled in Supabase, confirm the links sent to both your current and new email addresses. Supabase keeps your current address until both confirmations are complete.</span></div>`;
     };
 
     $('#password-change-form').onsubmit = async event => {
@@ -1542,15 +1426,21 @@ function entry(k) {
     const pg = $('#pg'),
         inn = k == 'in',
         W = inn ? 'stock-in' : 'stock-out';
-    pg.innerHTML = hd(inn ? 'Add stock-in' : 'Add stock-out', inn ? 'Record supplies received at the production office.' : 'Record supplies released to a branch.') + `<div class="g2"><div class="card"><div id="m"></div><form id="f" novalidate><label>Item<select id="it">${itOpts()}</select></label>${inn?'':'<label>Release unit<select id="ru"></select></label><label id="cvw" hidden><span id="cvl"></span><input id="cv" type="number" min="0" step="any"></label>'}<label><span id="ql">Quantity</span><input id="q" type="number" min="0" step="any" inputmode="decimal"></label><label>${inn?'Date received':'Date released'}<input id="d" type="date" value="${T}"></label>${inn?'<label>Supplier<input id="s" placeholder="e.g. ABC Trading"></label>':'<label>Recipient branch, or a reason if not delivery<select id="s"><option value="">Choose a branch or reason</option>'+ro('',1)+'</select></label>'}<div class="row"><button class="btn red neednet">${ic(inn?'plus':'minus')}Save ${W}</button><a class="btn out" href="#dash">Cancel</a></div></form></div><aside class="card bal" id="bc"></aside></div>${inn?'<div class="card" id="im"></div>':'<div class="card" id="bm"></div>'}
+    pg.innerHTML = hd(inn ? 'Add stock-in' : 'Add stock-out', inn ? 'Record supplies received at the production office.' : 'Record supplies released to a branch.') + `<div class="g2"><div class="card"><div id="m"></div><form id="f" novalidate><label>Item<select id="it">${N.length ? itOpts() : '<option value="">Add an item first</option>'}</select></label>${inn?'':'<label>Release unit<select id="ru"></select></label><label id="cvw" hidden><span id="cvl"></span><input id="cv" type="number" min="0" step="any"></label>'}<label><span id="ql">Quantity</span><input id="q" type="number" min="0" step="any" inputmode="decimal"></label><label>${inn?'Date received':'Date released'}<input id="d" type="date" value="${T}"></label>${inn?'<label>Supplier<input id="s" placeholder="e.g. ABC Trading"></label>':'<label>Recipient branch, or a reason if not delivery<select id="s"><option value="">Choose a branch or reason</option>'+ro('',1)+'</select></label>'}<div class="row"><button class="btn red neednet">${ic(inn?'plus':'minus')}Save ${W}</button><a class="btn out" href="#dash">Cancel</a></div></form></div><aside class="card bal" id="bc"></aside></div>${inn?'<div class="card" id="im"></div>':'<div class="card" id="bm"></div>'}
 <div class="card"><h2 style="margin-bottom:10px">All ${W}s</h2><label>Search ${W}s<input id="rq" type="search" placeholder="Item, date, or ${inn?'supplier':'branch'}"></label><div class="tw dt"><table><tbody id="rc"></tbody></table></div></div>${U.r=='Staff'?'':`<details class="card" id="rdd"><summary>${ic('arch')}Recently deleted</summary><p style="margin:8px 0 0;color:var(--mut);font-size:14px">Deleted entries stay here for 30 days, then are hidden from this view. The audit record remains in Supabase.</p><div id="rl" style="margin-top:10px"></div></details>`}`;
     const m = $('#m'),
         it = $('#it');
 
     function rf() {
         purge();
-        let n = it.value,
-            u = I[n].u;
+        let n = it.value;
+        if (!n || !I[n]) {
+            $('#bc').innerHTML = '<p style="margin:0">No inventory items yet. Add an item above to start recording stock.</p>';
+            $('#rc').innerHTML = '<tr><td>No records yet.</td></tr>';
+            net();
+            return
+        }
+        let u = I[n].u;
         if (!inn) {
             let ru = $('#ru'),
                 cur = ru.value,
@@ -1642,8 +1532,8 @@ function entry(k) {
                 h: +h
             });
             S.last = 'Added item ' + n + '.';
-            if (!await commitInventory()) return;
             rebuild();
+            if (!await commitInventory()) return;
             refreshIt(n);
             imgr();
             toast($('#imm'), old ? E(n) + ' is back in the item list.' : E(n) + ' added.')
@@ -1810,8 +1700,9 @@ function entry(k) {
     $('#f').onsubmit = async e => {
         e.preventDefault();
         if (off()) return;
-        let n = it.value,
-            u = I[n].u,
+        let n = it.value;
+        if (!n || !I[n]) return er(m, 'Add an item before recording stock.');
+        let u = I[n].u,
             ru = inn ? u : $('#ru').value,
             f = inn || nu(ru) == nu(u) ? 1 : +$('#cv').value,
             q = +$('#q').value,
@@ -2084,10 +1975,10 @@ function rep() {
     }
 }
 /* COMPARE */
-let ps = '2026-10-01',
+let ps = T.slice(0, 8) + '01',
     pe = T,
     pi = '',
-    cv = [2026, 9],
+    cv = [+T.slice(0, 4), +T.slice(5, 7) - 1],
     pk = null,
     co = 0;
 const pad = n => String(n).padStart(2, '0'),
@@ -2172,7 +2063,7 @@ ${rw.some(x=>x[1])?`<div class="lgd"><span><i class="bo"></i>Stock-out (delivere
 
 function cmp() {
     const pg = $('#pg');
-    pg.innerHTML = hd('Branch comparison', 'See how much of an item each branch received. Items use different units, so choose one item at a time.') + `<div class="card"><div class="row" style="margin:0"><label>Item<select id="ci"><option value="">Choose an item</option>${Object.entries(C).map(([c,v])=>`<optgroup label="${v[0]}">${N.filter(n=>I[n].c==c).map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')}</select></label><label>From<input id="fr" type="date" value="2026-10-01"></label><label>To<input id="to" type="date" value="${T}"></label></div></div><div id="rs"></div><div id="tp"></div>`;
+    pg.innerHTML = hd('Branch comparison', 'See how much of an item each branch received. Items use different units, so choose one item at a time.') + `<div class="card"><div class="row" style="margin:0"><label>Item<select id="ci"><option value="">Choose an item</option>${Object.entries(C).map(([c,v])=>`<optgroup label="${v[0]}">${N.filter(n=>I[n].c==c).map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')}</select></label><label>From<input id="fr" type="date" value="${ps}"></label><label>To<input id="to" type="date" value="${T}"></label></div></div><div id="rs"></div><div id="tp"></div>`;
 
     function up() {
         let k = $('#ci').value,
@@ -2207,6 +2098,10 @@ function R() {
     }
     if (showVerified) {
         verifiedAccount();
+        return
+    }
+    if (showEmailChangeResult) {
+        emailChangeResultPage();
         return
     }
     if (!U) {
@@ -2309,7 +2204,7 @@ async function startAuth() {
         return R()
     }
     window.takoSupabase.auth.onAuthStateChange((event, session) => {
-        if (verificationReturn) return;
+        if (verificationReturn || emailChangeReturn) return;
         const user = session && session.user;
         if (event === 'PASSWORD_RECOVERY' && user) {
             passwordRecoveryReturn = true;
@@ -2353,7 +2248,7 @@ async function startAuth() {
     const { data, error } = await window.takoSupabase.auth.getSession();
     if (error) {
         console.error('Could not restore the Supabase session:', error.message);
-        if (!verificationReturn) flash = 'Could not check your sign-in session. Refresh the page and try again.';
+        if (!verificationReturn && !emailChangeReturn) flash = 'Could not check your sign-in session. Refresh the page and try again.';
     }
     if (verificationReturn) {
         const user = data && data.session && data.session.user,
@@ -2367,6 +2262,52 @@ async function startAuth() {
         flash = error
             ? 'Could not complete email verification. Open the latest confirmation link again, or request a new one.'
             : 'We could not confirm this email verification. Open the latest confirmation link again, or request a new one.';
+    }
+    if (emailChangeReturn) {
+        const user = data && data.session && data.session.user,
+            callbackParams = new URLSearchParams(location.search),
+            callbackError = callbackParams.get('error') || callbackParams.get('error_code') || callbackParams.get('error_description') || error;
+        emailChangeComplete = false;
+        emailChangeAddress = '';
+        if (callbackError) {
+            emailChangeMessage = 'This email confirmation link could not be completed. Request a new email change from Account settings and use the latest link.';
+        } else if (user) {
+            let pendingEmail = null;
+            try {
+                pendingEmail = localStorage.getItem(pendingEmailChangeKey(user.id));
+            } catch (storageError) {
+                console.error('Could not read the pending email change address:', storageError);
+            }
+            const { data: currentUserData, error: currentUserError } = await window.takoSupabase.auth.getUser(),
+                currentUser = currentUserData && currentUserData.user;
+            if (currentUserError) {
+                console.error('Could not verify the email address after confirmation:', currentUserError);
+                emailChangeMessage = 'The confirmation link was opened, but TakoTally could not verify the account with Supabase. Sign in and check Account settings before requesting another change.';
+            } else if (currentUser && currentUser.id !== user.id) {
+                emailChangeMessage = 'The confirmation returned a different signed-in account. Sign in to the account that requested the email change, then check Account settings.';
+            } else if (pendingEmail && currentUser && currentUser.email && currentUser.email.toLowerCase() === pendingEmail.toLowerCase()) {
+                emailChangeComplete = true;
+                emailChangeAddress = currentUser.email;
+                try {
+                    localStorage.removeItem(pendingEmailChangeKey(user.id));
+                } catch (storageError) {
+                    console.error('Could not clear the completed email change address:', storageError);
+                }
+                emailChangeMessage = '';
+            } else if (pendingEmail && currentUser && currentUser.email) {
+                emailChangeMessage = `Supabase still lists ${E(currentUser.email)} as the sign-in email. If Secure email change is enabled, confirm the link sent to the other address as well. The new address takes effect after both confirmations.`;
+            } else if (currentUser && currentUser.email) {
+                emailChangeMessage = `Supabase currently lists ${E(currentUser.email)} as the sign-in email. This browser could not verify which new address you requested. Check Account settings, and if the address is still pending, confirm the link from the other email inbox too.`;
+            } else {
+                emailChangeMessage = 'The confirmation link was opened, but Supabase did not return an account to verify. Sign in and check Account settings. If the address is still pending, confirm the link from the other email inbox too.';
+            }
+        } else {
+            emailChangeMessage = 'We could not check the account after confirmation. Sign in and check Account settings. If the address is still pending, confirm the link from the other email inbox too.';
+        }
+        U = null;
+        showEmailChangeResult = true;
+        clearEmailChangeReturn();
+        return R()
     }
     if (passwordRecoveryReturn || showPasswordRecovery) {
         const recoveryUser = data && data.session && data.session.user;

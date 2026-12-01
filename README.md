@@ -2,7 +2,7 @@
 
 TakoTally is a browser-based inventory tracker for the Legendary Takoyaki production office. It helps staff record supplies received by the office and supplies released to branches, while keeping an eye on stock levels.
 
-> **Project status:** This is a work in progress for prototype and team testing. Inventory data is shared through Supabase, but review access policies, backups, and operational needs before using this for production.
+> **Project status:** TakoTally is prepared for the business's inventory start on January 1, 2027. Historical stock files are not used; the team will begin with an empty inventory and enter new records from the start date.
 
 ## Features
 
@@ -41,13 +41,13 @@ After deployment, pushes to the connected Git branch will trigger new deployment
 1. In `js/supabase-config.js`, enter your Supabase Project URL and publishable key. Never put a secret or `service_role` key in browser code.
 2. Enable the Email provider in Supabase Authentication.
 3. In **Authentication → URL Configuration**, set the Site URL to the address you use to run the app, and add that address to Redirect URLs. For the Python server above, use `http://localhost:8000/` as the Site URL and `http://localhost:8000/**` as a Redirect URL. For Live Server, use its actual host and port instead.
-4. Open TakoTally through that web server, not by opening `index.html` directly as a `file://` URL. Create an account from the app. If email confirmation is enabled, the confirmation link returns to the app with a verification marker; after Supabase confirms the email, TakoTally shows a success page with a **Return to login** button. Keep the app's origin (including your Vercel domain when deployed) in Supabase's allowed Redirect URLs; password reset and email-change confirmations return to that origin.
+4. Open TakoTally through that web server, not by opening `index.html` directly as a `file://` URL. Create an account from the app. If email confirmation is enabled, the confirmation link returns to the app with a verification marker; after Supabase confirms the email, TakoTally shows a success page with a **Return to login** button. Email-change links return to the app as well. If Supabase's **Secure email change** setting is enabled, confirm the links sent to both the current and new email addresses; Supabase retains the current address until both confirmations are complete. Keep the app's origin (including your Vercel domain when deployed) in Supabase's allowed Redirect URLs; password reset and email-change links also return to that origin.
 
 #### Set up shared inventory
 
-Before using inventory, run the full contents of `supabase/migrations/20261126234500_shared_inventory.sql` once in the Supabase **SQL Editor**. This creates a separate set of `inventory_*` tables; it does not change the existing sample `public.items` table.
+Before using inventory, run the full contents of `supabase/migrations/20261126234500_shared_inventory.sql` once in the Supabase **SQL Editor**. This creates a separate set of empty `inventory_*` tables; it does not change the existing sample `public.items` table. Add inventory items and branches from TakoTally after setup.
 
-This is a clean start: the migration seeds the app's catalogue, default low-stock thresholds, and four branches, but does not import prototype quantities, transactions, custom items, or local settings. Shared stock therefore starts at zero. Existing prototype data in this browser's `localStorage` is left untouched as a backup and is not uploaded or synchronized. After the migration is applied, sign in again or refresh TakoTally to load the shared inventory. Each teammate must use the same Supabase project configuration and have an account in that project.
+The app no longer bundles a demo catalogue, starting quantities, or default branches. The business will start recording inventory on January 1, 2027, with no opening stock; add the catalogue and branches needed for operations, then record stock-in and stock-out as they happen. No historical stock files are required. Existing records in an already-initialized Supabase project are preserved and continue to load; changing this migration file does not clear or modify that existing database. Existing prototype data in browser `localStorage` is also left untouched as a backup and is not uploaded or synchronized. After the migration is applied, sign in again or refresh TakoTally to load the shared inventory. Each teammate must use the same Supabase project configuration and have an account in that project.
 
 #### Assign the first Owner role (admin-only)
 
@@ -123,7 +123,7 @@ The function verifies the signed-in user's role on the server. Its role-manageme
 ## Data and limitations
 
 - Supabase Auth manages account credentials and sign-in. Shared catalogue, thresholds, branches, conversions, stock entries, and branch movements are stored in the project's `inventory_*` tables.
-- Signed-in users can update their display name and change their email or password from **Account settings**. Email changes may require confirmation from Supabase. Users who forget their password can request a reset link from the login screen.
+- Signed-in users can update their display name and change their email or password from **Account settings**. Email changes require the confirmation steps configured in Supabase. If **Secure email change** is enabled, users must confirm from both email inboxes before the new address becomes active. Users who forget their password can request a reset link from the login screen.
 - The original prototype snapshot in browser `localStorage` is retained as a backup but is not used as the live inventory or synced to Supabase. Clearing site data can remove local preferences and that prototype backup; it does not delete shared database records.
 - TakoTally requires a connection to Supabase to load and change shared inventory; inventory actions are disabled while offline.
 - New accounts have the Staff role. Higher roles are read from trusted Supabase app metadata and cannot be selected in public sign-up.
