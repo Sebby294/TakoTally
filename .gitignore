@@ -1,0 +1,5 @@
+supabase/.temp/
+.env
+.env.*
+*.local
+Place anthing in this folder to NOT upload/
