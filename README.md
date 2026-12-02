@@ -130,6 +130,7 @@ The function verifies the signed-in user's role on the server. Its role-manageme
 - Inventory tables enforce role and record validation with Supabase row-level security and database triggers. The `manage-user-roles` Edge Function separately verifies Owner access for account-role changes. The existing sample `items` table is not used by the app; its current policy allows any authenticated user to read, add, edit, and delete sample rows.
 - Supabase's built-in email service has a low sending limit. Configure custom SMTP if the project needs to send more test or production emails.
 - Google Fonts are loaded from Google Fonts when available; the page falls back to system fonts if they cannot be reached.
+- Browser storage remains separate from Supabase; the app requires a signed-in Supabase connection for shared inventory changes.
 
 ## Project structure
 
