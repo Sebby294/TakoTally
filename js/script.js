@@ -358,6 +358,7 @@ const stableValue = value => Array.isArray(value) ? value.map(stableValue)
         : value,
     sameValue = (a, b) => JSON.stringify(stableValue(a)) === JSON.stringify(stableValue(b));
 
+/** Loads shared inventory and converts Supabase rows into app state. */
 async function fetchSharedInventory(ownerId) {
     const client = window.takoSupabase,
         deletedAfter = new Date(Date.now() - 30 * 864e5).toISOString(),
@@ -491,6 +492,7 @@ async function fetchSharedInventory(ownerId) {
     inventoryError = null;
 }
 
+/** Loads shared inventory once for the signed-in inventory owner. */
 async function loadSharedInventory() {
     if (!U) return;
     if (inventoryReady && inventoryOwnerId === U.id) return;
@@ -728,6 +730,7 @@ async function persistSharedInventory() {
     }
 }
 
+/** Saves pending inventory changes and shows accessible save failures. */
 async function commitInventory() {
     try {
         await save();
@@ -767,6 +770,7 @@ const rb = t => t.b == 'Starting records' ? 'Production Head' : t.b,
     ro = (c, o) => [...new Set([...S.br, ...(c && !WS.includes(c) ? [c] : [])])].map(b => `<option ${b==c?'selected':''}>${E(b)}</option>`).join('') + (o ? `<optgroup label="Not a delivery">${WS.map(x=>`<option ${x==c?'selected':''}>${x}</option>`).join('')}</optgroup>` : ''),
     eh = t => t.ed && t.ed.length ? `<details class="eh"><summary><span class="pill in">Edited</span></summary>${t.ed.map(g=>`<small>${new Date(g.at).toLocaleString()} · ${E(g.w)} (${E(g.r)}): ${g.c.map(x=>E(x[0])+' '+E(x[1])+' → '+E(x[2])).join('; ')}${g.y?' · Reason: '+E(g.y):''}</small>`).join('')}</details>` : '';
 
+/** Checks whether a stock-out would create a negative balance. */
 function okW(id, k) {
     let a = live().filter(t => t.i == k).sort((x, y) => (x.d > y.d) - (x.d < y.d) || (x.t == 'in' ? -1 : 1) - (y.t == 'in' ? -1 : 1)),
         w = I[k].o,
@@ -1383,6 +1387,7 @@ function ownershipTransfer() {
     load()
 }
 /* DASHBOARD */
+/** Renders the stock-on-hand dashboard and low-stock controls. */
 function dash() {
     const pg = $('#pg'),
         ed = U.r != 'Staff';
@@ -1422,6 +1427,7 @@ function dash() {
     }
 }
 /* ENTRY */
+/** Renders stock-in or stock-out entry and transaction history. */
 function entry(k) {
     const pg = $('#pg'),
         inn = k == 'in',
@@ -1880,6 +1886,7 @@ function entry(k) {
     }
 }
 /* REPORTS */
+/** Renders inventory report filters and the printable preview. */
 function rep() {
     const pg = $('#pg'),
         F = (() => {
