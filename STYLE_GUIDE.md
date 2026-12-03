@@ -3,7 +3,7 @@
 ## Naming
 
 - Use lower camel case for JavaScript variables and functions.
-- Use Pascal case for Deno and SQL helper types.
+- Use PascalCase for TypeScript type and interface names.
 - Use snake case for database tables and columns.
 - Use descriptive names that match the inventory concept.
 
